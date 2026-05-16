@@ -1,0 +1,81 @@
+model:
+  name_or_path: "meta-llama/Meta-Llama-3-8B"
+  load_in_4bit: true
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+  use_flash_attention_2: true
+  torch_dtype: "bfloat16"
+
+lora:
+  enabled: true
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  bias: "none"
+  task_type: "CAUSAL_LM"
+  use_rslora: true
+
+data:
+  train_path: "data/train.jsonl"
+  eval_path: "data/eval.jsonl"
+  max_seq_length: 2048
+  format: "instruction"
+  num_workers: 4
+  shuffle: true
+  seed: 42
+  train_on_inputs: false
+
+training:
+  output_dir: "outputs/llama3-8b-qlora"
+  num_epochs: 3
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  lr_scheduler: "cosine"
+  warmup_ratio: 0.03
+  weight_decay: 0.001
+  max_grad_norm: 1.0
+  fp16: false
+  bf16: true
+  gradient_checkpointing: true
+  optim: "paged_adamw_8bit"
+  save_steps: 500
+  eval_steps: 500
+  logging_steps: 10
+  eval_strategy: "steps"
+  save_total_limit: 3
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  greater_is_better: false
+  group_by_length: true
+  neftune_noise_alpha: 5.0
+
+wandb:
+  enabled: false
+  project: "finetunex"
+  run_name: "llama3-8b-qlora-v1"
+  tags:
+    - llama3
+    - qlora
+
+eval:
+  enabled: true
+  metrics:
+    - loss
+    - perplexity
+  max_new_tokens: 256
+  temperature: 0.7
+  top_p: 0.9
+
+seed: 42
+debug: false

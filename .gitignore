@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+env/
+venv/
+ENV/
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Model outputs & checkpoints (large files)
+outputs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+checkpoint-*/
+adapter_*/
+
+# Data files (add your own data to .gitignore or use DVC)
+data/*.jsonl
+data/*.csv
+data/*.parquet
+!data/.gitkeep
+!data/sample_*.jsonl
+
+# Weights & Biases
+wandb/
+
+# Secrets
+.env
+*.env
+secrets.yaml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Logs
+*.log
+logs/
+
+# GGUF / ONNX exports
+*.gguf
+*.onnx
+
+# Hugging Face cache
+~/.cache/huggingface/
